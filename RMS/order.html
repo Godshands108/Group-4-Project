@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Order</title>
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+    <div class="menu">
+        <div class="heading">
+            <h1>&mdash; PLACE YOUR ORDER &mdash;</h1>
+        </div>
+        <div class="order-form">
+            <form id="order-form" action="order.php" method="post">
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" required>
+
+                <label for="address">Address:</label>
+                <textarea id="address" required></textarea>
+
+                <label for="payment">Payment Method:</label>
+                <select id="payment" required>
+                    <option value="cash">Cash on Delivery</option>
+                    <option value="card">Credit Card</option>
+                </select>
+
+                <button type="submit">Submit Order</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const payment = document.getElementById('payment').value;
+
+            // Here you could send to server, but for now, just alert
+            alert(`Order placed!\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nAddress: ${address}\nPayment: ${payment}`);
+            localStorage.removeItem('cart'); // Clear cart
+            window.location.href = 'index.html'; // Redirect to home
+        });
+    </script>
+</body>
+</html>

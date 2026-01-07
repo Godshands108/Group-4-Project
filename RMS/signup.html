@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up / Sign In</title>
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+    <div class="menu">
+        <div class="heading">
+            <h1>&mdash; SIGN UP / SIGN IN &mdash;</h1>
+        </div>
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button id="signup-tab" class="active">Sign Up</button>
+                <button id="signin-tab">Sign In</button>
+            </div>
+            <div id="signup-form" class="auth-form">
+                <form id="signup" action="signup.php" method="post">
+                    <label for="signup-name">Name:</label>
+                    <input type="text" id="signup-name" required>
+
+                    <label for="signup-email">Email:</label>
+                    <input type="email" id="signup-email" required>
+
+                    <label for="signup-password">Password:</label>
+                    <input type="password" id="signup-password" required>
+
+                    <button type="submit">Sign Up</button>
+                </form>
+            </div>
+            <div id="signin-form" class="auth-form hidden">
+                <form id="signin" action="signin.php" method="post">
+                    <label for="signin-email">Email:</label>
+                    <input type="email" id="signin-email" required>
+
+                    <label for="signin-password">Password:</label>
+                    <input type="password" id="signin-password" required>
+
+                    <button type="submit">Sign In</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="signup.js"></script>
+</body>
+</html>

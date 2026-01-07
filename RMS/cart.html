@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="menu.css">
+    <script src="cart.js"></script>
+</head>
+<body>
+    <div class="menu">
+        <div class="heading">
+            <h1>&mdash; YOUR CART &mdash;</h1>
+        </div>
+        <div id="cart-items">
+            <!-- Cart items will be inserted here -->
+        </div>
+        <div class="cart-total">
+            <h2>Total: $<span id="total-price">0</span></h2>
+            <button id="place-order-btn">Place Order</button>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            displayCart();
+        });
+
+        function displayCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItemsContainer = document.getElementById('cart-items');
+            const totalPriceElement = document.getElementById('total-price');
+            let total = 0;
+
+            cartItemsContainer.innerHTML = '';
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const cartItem = document.createElement('div');
+                cartItem.className = 'food-items';
+                cartItem.innerHTML = `
+                    <img src="${item.imgSrc}" alt="${item.name}">
+                    <div class="details">
+                        <div class="details-sub">
+                            <h5>${item.name}</h5>
+                            <h5 class="price">$${item.price}</h5>
+                        </div>
+                        <p>Quantity: 
+                            <button class="qty-btn" onclick="changeQuantity(${index}, -1)">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="qty-btn" onclick="changeQuantity(${index}, 1)">+</button>
+                        </p>
+                        <p>Subtotal: $${itemTotal.toFixed(2)}</p>
+                        <button onclick="removeItem(${index})">Remove</button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(cartItem);
+            });
+
+            totalPriceElement.textContent = total.toFixed(2);
+        }
+
+        function changeQuantity(index, delta) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            displayCart();
+        }
+
+        function removeItem(index) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            displayCart();
+        }
+
+        document.getElementById('place-order-btn').addEventListener('click', function() {
+            window.location.href = 'order.html';
+        });
+    </script>
+</body>
+</html>
